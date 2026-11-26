@@ -55,6 +55,14 @@ main {
     width: 50rem;
 }
 
+.score-box {
+    background-color: black;
+    padding: 1rem;
+    border: 0.1rem solid white;
+    margin: 1rem;
+    width: fit-content;
+}
+
 .box {
     background-color: black;
     padding: 2rem;
