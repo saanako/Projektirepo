@@ -62,6 +62,12 @@ main {
     margin: 2rem;
 }
 
+#game-window {
+    background-image: url(img/sand.gif);
+    width: 640px;
+    height: 480px;
+}
+
 .asidebox {
     width: fit-content;
 }
