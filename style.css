@@ -4,7 +4,7 @@ body {
     font-size: smaller;
     line-height: 1.5rem;
     background-color: black;
-    background-image: url(img/water01.jpg)
+    background-image: url(img/water0.jpg)
 }
 
 * {
@@ -52,22 +52,29 @@ aside a {
 }
 
 main {
-    width: 50rem;
+    width: fit-content
 }
 
 .score-box {
     background-color: black;
-    padding: 1rem;
+    padding: 0.5rem;
     border: 0.1rem solid white;
-    margin: 1rem;
+    margin: 0.5rem;
     width: fit-content;
+    display: flex;
+    flex-direction: row;
 }
 
 .box {
     background-color: black;
     padding: 2rem;
     border: 0.1rem solid white;
-    margin: 2rem;
+    margin: 1rem;
+}
+
+.box * {
+    margin: 0;
+    gap: 1rem;
 }
 
 #game-window {
