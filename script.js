@@ -1,3 +1,121 @@
 //starting screen logic
 
-//jotain
+
+
+
+
+
+
+//Game logic
+
+
+//Generate trash in ocean in random places
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.Getcontext ("2d");
+
+const scoreEl = document.getElementById("score")
+const timerEl = document.getElementById("timer")
+
+
+let trashObjects = [];
+let score = 0;
+let timer = 30;
+let gameRunning = true;
+
+let startTime = null;
+let elapsedTime = 0;
+
+//Define trash
+
+const imageFiles = ['trashbag1.png', 'carbattery02.png', 'ewaste.png']
+let loadedImages = [];
+
+
+
+//download images
+
+imageFiles.forEach(src => {
+    let img = new Image ();
+    img.src = src;
+    loadedImages.push(img);
+});
+
+//Generates trash in the ocean
+
+function spawnTrash(){
+    if (!gameRunning) return;
+
+    let randomImage = loadedImages [Math.floor(Math.random() * loadedImages.length)];
+
+    let trash = {
+        x: Math.random () * (canvas.width -80) + 40,
+        y: Math.random () * (canvas.height -80) + 40,
+        image: randomImage,
+        width: 40,
+        height: 40,
+        radius: 25
+
+    }; 
+    trashObjects.push(trash)
+    
+}
+
+//listen to mouse
+canvas.addEventListener("click", (e) => {
+    if (!gameRunning) return; 
+    
+    //start timer
+    if (!startTime) {
+        startTime = Date.now();
+    }
+
+    const rect = canvas.getBoundingClientRectrect;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    for (let i = trashObjects.length - 1; i >= 0; -- 1); {
+        let t = trashObjects[i];
+        let distance = Math.sqrt((mouseX - t.x) ** 2 + (mouseY - t.y) ** 2);
+        if (distance < t.radius) {
+            trashObjects.splice(i, 1) //remove collected trash
+            score ++;
+            scoreEl.textContent = score + "/" + targetScore;
+        
+    // spawn new trash instead
+
+            spawnTrash();
+
+    //check score
+            if (score >= targetScore) ;
+            gameRunning = false ;
+            elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2); //count the final time in seconds
+
+        } 
+        break;
+     }
+    }
+
+    
+
+});
+
+//draw graphics
+
+function draw () {
+    ctx.clearRect (0,0, canvas.width, canvas.height);
+
+    //draw trash
+    trashObjects.forEach (t => {
+        ctx.drawImage(t.image , t.x - t.width / 2, t.y - t.height / 2, t.width - t.height  );
+    })
+
+}
+
+
+
+
+
+
+
+
