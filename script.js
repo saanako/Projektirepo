@@ -1,14 +1,26 @@
 //starting screen logic
+// DOM Elements
+const gameWindow = document.getElementById("game-window");
+const startScreen = document.getElementById("start-screen");
+const startButton = document.getElementById("start-button");
+const trashCountEl = document.getElementById("trash-count");
+const timerEl = document.getElementById("timer");
+const bestTimeEl = document.getElementById("best-time");
+const leaderboardList = document.getElementById("leaderboard-list");
 
+// Load saved scores on page load
+updateLeaderboardUI();
 
+// Event Listeners
+startBtn.addEventListener("click", startGame);
 
-
-
-
+function startGame() {
+  // 1. Reset State
+  trashRemaining = TOTAL_TRASH;
+  trashCountEl.textContent = trashRemaining;
+  startScreen.classList.add("hidden");
 
 //Game logic
-
-
 //Generate trash in ocean in random places
 
 const canvas = document.getElementById("gameCanvas");
@@ -98,7 +110,7 @@ canvas.addEventListener("click", (e) => {
 
     
 
-});
+);
 
 //draw graphics
 
@@ -118,4 +130,4 @@ function draw () {
 
 
 
-
+}
