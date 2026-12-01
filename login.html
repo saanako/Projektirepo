@@ -1,50 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noarchive">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noarchive" />
     <title>Peliprojekti</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
-
+  <body>
     <header>
-        <a href="index.html">
-            <img src="img/carbattery01.png" alt="Placeholder logo" width="192" style="margin-inline: 1rem;">
-        </a>
+      <a href="index.html">
+        <img
+          src="img/carbattery01.png"
+          alt="Placeholder logo"
+          width="192"
+          style="margin-inline: 1rem"
+        />
+      </a>
     </header>
 
     <div class="flexbox">
+      <main>
+        <div class="box">
+          <h1>Login</h1>
+          <br />
+          <form id="login-form">
+            <label for="name">Username:</label>
+            <br />
+            <input type="text" id="username" name="username" />
+            <br />
+            <br />
+            <input type="submit" value="Start" />
+          </form>
 
-        <main>
-            <div class="box">
-                <h1>Login</h1>
-                <br>
-                <form action="/form-handler.js">
-                    <label for="name">Username:</label>
-                    <br>
-                    <input type="text" id="username" name="username">
-                    <br>
-                    <br>
-                    <input type="submit" value="Start">
-                </form>
-            </div>
-        </main>
-
+          <script src="/form-handler.js" defer></script>
+        </div>
+      </main>
     </div>
 
     <footer>
-        <div class="flexbox">
-            <a target="_blank" href="https://www.metropolia.fi/"><img src="img/metropolia-harmaa.gif" title="This game is hosted on Metropolia's servers." alt="Metropolia web button"></a>
-        </div>
-        <div class="flexbox">
-            <p>PLACEHOLDER - 2026</p>
-        </div>
+      <div class="flexbox">
+        <a target="_blank" href="https://www.metropolia.fi/"
+          ><img
+            src="img/metropolia-harmaa.gif"
+            title="This game is hosted on Metropolia's servers."
+            alt="Metropolia web button"
+        /></a>
+      </div>
+      <div class="flexbox">
+        <p>PLACEHOLDER - 2026</p>
+      </div>
     </footer>
-    
-    <script src="script.js"></script>
 
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
