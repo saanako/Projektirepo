@@ -12,7 +12,7 @@
 //Generate trash in ocean in random places
 
 const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.Getcontext ("2d");
+const ctx = canvas.getContext ("2d");
 
 const scoreEl = document.getElementById("score")
 const timerEl = document.getElementById("timer")
@@ -20,6 +20,7 @@ const timerEl = document.getElementById("timer")
 
 let trashObjects = [];
 let score = 0;
+const targetScore = 20;
 let timer = 30;
 let gameRunning = true;
 
@@ -70,7 +71,7 @@ canvas.addEventListener("click", (e) => {
         startTime = Date.now();
     }
 
-    const rect = canvas.getBoundingClientRectrect;
+    const rect = canvas.getBoundingClientRect;
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
 
@@ -108,9 +109,38 @@ function draw () {
     //draw trash
     trashObjects.forEach (t => {
         ctx.drawImage(t.image , t.x - t.width / 2, t.y - t.height / 2, t.width - t.height  );
-    })
+    });
+
+    //update timer on screen
+    if (gameRunning && startTime) {
+        let currentTimer = ((Date.now () - startTime) / 1000 .toFixed(1);
+        timerEl.textContent = currentTimer + "s" ;
+
+    }
+
 
 }
+
+//game loop
+
+function loop () {
+    draw();
+    if (gameRunning) {
+        requestAnimationFrame(loop);
+
+    }
+}
+
+//Generate trash on the start
+
+for (let i = 0; i < 8; i ++){
+    spawnTrash();
+
+}
+
+scoreEl.textContent = "0 / " + targetScore;
+timerEl.textContent = "0.0 s";
+loop();
 
 
 
