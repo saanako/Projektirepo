@@ -1,102 +1,113 @@
 body {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    color: white;
-    font-size: smaller;
-    line-height: 1.5rem;
-    background-color: black;
-    background-image: url(img/water0.jpg)
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: white;
+  font-size: smaller;
+  line-height: 1.5rem;
+  background-color: black;
+  background-image: url(img/water0.jpg);
 }
 
 * {
-    scrollbar-gutter: stable;
+  scrollbar-gutter: stable;
 }
 
-h1, h2, h3, h4, h5 {
-    font-weight: normal;
-    font-size: large;
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: normal;
+  font-size: large;
 }
 
 /* LINK HOVER BOX (EXCLUDE IMAGES)*/
 a:hover:not(:has(img)) {
-    color: black;
-    background-color: white;
+  color: black;
+  background-color: white;
 }
 
 a {
-    color: white;
+  color: white;
 }
 
 header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
 }
 
 nav a {
-    line-height: normal;
-    margin: 1rem;
-    text-decoration: none;
+  line-height: normal;
+  margin: 1rem;
+  text-decoration: none;
 }
 
 aside a {
-    line-height: normal;
-    width: fit-content;
-    margin-block: 0.5rem;
-    text-decoration: none;
+  line-height: normal;
+  width: fit-content;
+  margin-block: 0.5rem;
+  text-decoration: none;
 }
 
 .asideboxbuttons {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-    width: fit-content
+  width: fit-content;
 }
 
 .score-box {
-    background-color: black;
-    padding: 0.5rem;
-    border: 0.1rem solid white;
-    margin: 0.5rem;
-    width: fit-content;
-    display: flex;
-    flex-direction: row;
+  background-color: black;
+  padding: 0.5rem;
+  border: 0.1rem solid white;
+  margin: 0.5rem;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
 }
 
 .box {
-    background-color: black;
-    padding: 2rem;
-    border: 0.1rem solid white;
-    margin: 1rem;
+  background-color: black;
+  padding: 2rem;
+  border: 0.1rem solid white;
+  margin: 1rem;
 }
 
 .box * {
-    margin: 0;
-    gap: 1rem;
+  margin: 0;
+  gap: 1rem;
 }
 
 #game-window {
-    background-image: url(img/sand.gif);
-    width: 640px;
-    height: 480px;
+  background-image: url(img/sand.gif);
+  width: 640px;
+  height: 480px;
 }
 
 .asidebox {
-    width: fit-content;
+  width: fit-content;
 }
 
 .flexbox {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 footer {
-    padding: 2rem;
+  padding: 2rem;
 }
 
 footer img {
-    margin-inline: 0.25rem;
+  margin-inline: 0.25rem;
+}
+
+.target {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  cursor: pointer;
 }
