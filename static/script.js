@@ -41,7 +41,7 @@ let elapsedTime = 0;
 
 //Define trash
 
-const imageFiles = ['trashbag1.png', 'carbattery02.png', 'ewaste.png']
+const imageFiles = ['/static/trashbag1.png', '/static/carbattery02.png', '/static/ewaste.png']
 let loadedImages = [];
 
 
@@ -83,11 +83,11 @@ canvas.addEventListener("click", (e) => {
         startTime = Date.now();
     }
 
-    const rect = canvas.getBoundingClientRect;
+    const rect = canvas.getBoundingClientRect();
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
 
-    for (let i = trashObjects.length - 1; i >= 0; -- 1); {
+    for (let i = trashObjects.length - 1; i >= 0; i --) {
         let t = trashObjects[i];
         let distance = Math.sqrt((mouseX - t.x) ** 2 + (mouseY - t.y) ** 2);
         if (distance < t.radius) {
@@ -120,12 +120,14 @@ function draw () {
 
     //draw trash
     trashObjects.forEach (t => {
-        ctx.drawImage(t.image , t.x - t.width / 2, t.y - t.height / 2, t.width - t.height  );
+        if(t.image.complete){
+        ctx.drawImage(t.image , t.x - t.width / 2, t.y - t.height / 2, t.width , t.height  );
+        }
     });
 
     //update timer on screen
     if (gameRunning && startTime) {
-        let currentTimer = ((Date.now () - startTime) / 1000 .toFixed(1);
+        let currentTimer = ((Date.now() - startTime) / 1000) .toFixed(1);
         timerEl.textContent = currentTimer + "s" ;
 
     }
