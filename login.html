@@ -6,6 +6,7 @@
     <meta name="robots" content="noarchive" />
     <title>Peliprojekti</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="form-handler.js" defer></script>
   </head>
 
   <body>
@@ -24,17 +25,15 @@
       <main>
         <div class="box">
           <h1>Login</h1>
-          <br />
-          <form id="login-form">
+          <br/>
+          <form id="login-form" action="/form-handler.js" method="post">
             <label for="name">Username:</label>
-            <br />
+            <br/>
             <input type="text" id="username" name="username" />
-            <br />
-            <br />
+            <br/>
+            <br/>
             <input type="submit" value="Start" />
           </form>
-
-          <script src="/form-handler.js" defer></script>
         </div>
       </main>
     </div>

@@ -81,6 +81,18 @@ main {
   gap: 1rem;
 }
 
+/* .aerobox {
+    background-image: url(img/gradient.jpg);
+    background-position: left center;
+    background-repeat: repeat-x;
+    padding: 0.5rem;
+    border: 0.1rem solid white;
+    margin: 0.5rem;
+    width: fit-content;
+    display: flex;
+    flex-direction: row;
+} */
+
 #game-window {
   background-image: url(img/sand.gif);
   width: 640px;
