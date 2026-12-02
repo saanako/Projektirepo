@@ -1,10 +1,8 @@
-// luodaan pelialue
+// luodaan DOM elementit
 const gameArena = document.querySelector("#arena");
-// const targets = document.querySelectorAll(".target");
-// const sealifeTarget = document.querySelectorAll(".sealife");
 const scoreDisplay = document.getElementById("score");
-//const currentTimer = document.getElementById("timer");
 const startButton = document.getElementById("start-button");
+const gameTimer = document.getElementById("timer");
 
 // luodaan roskat
 const targetFiles = [
@@ -22,61 +20,109 @@ const sealifeFiles = ["fish.png", "seahorse.png", "turtle.png"];
 
 // luodaan ajastin
 let score = 0;
-//let remainingTargets = 0;
-//let elapsedMS = 0;
-//let startTime = null;
-//let timerID = null;
-//let gameFinished = false;
+let remainingTargets = 0;
+let startTime = null;
+let timerInterval = null;
+let gameOver = false;
+
+function formatElapsedTime(ms) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function startGameTimer() {
+  if (timerInterval !== null) return;
+  startTime = Date.now();
+  timerInterval = setInterval(() => {
+    const elapsedMs = Date.now() - startTime;
+    if (gameTimer) {
+      gameTimer.textContent = formatElapsedTime(elapsedMs);
+    }
+  }, 100);
+}
+
+function stopGameTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function resetGameTimer() {
+  stopGameTimer();
+  startTime = null;
+  if (gameTimer) {
+    gameTimer.textContent = "00:00";
+  }
+}
+
+function updateScoreDisplay() {
+  if (scoreDisplay) {
+    scoreDisplay.textContent = score;
+  }
+}
+
+function createGameImage(file, typeClass, onItemClick) {
+  const img = document.createElement("img");
+  img.src = `img/${file}`;
+  img.alt = file.replace(".png", "");
+  img.classList.add(typeClass);
+
+  img.addEventListener("click", function () {
+    if (img.style.display == "none") return;
+    if (!startTime) {
+      startGameTimer();
+    }
+    img.style.display = "none";
+    onItemClick();
+  });
+
+  return img;
+}
 
 function startNewGame() {
   score = 0;
+  remainingTargets = targetFiles.length;
   updateScoreDisplay();
+  resetGameTimer();
+
+  if (!gameArena) {
+    console.error("Missing #arena element in HTML.");
+    return;
+  }
+
+  gameArena.innerHTML = "";
+
+  targetFiles.forEach(function (file) {
+    const img = createGameImage(file, "target", function () {
+      remainingTargets--;
+      score++;
+      updateScoreDisplay();
+      if (remainingTargets === 0) {
+        stopGameTimer();
+      }
+    });
+    gameArena.appendChild(img);
+  });
+
+  sealifeFiles.forEach(function (file) {
+    const img = createGameImage(file, "sealife", function () {
+      score--;
+      updateScoreDisplay();
+    });
+    gameArena.appendChild(img);
+  });
 }
 
-targetFiles.forEach(function (file) {
-  const img = document.createElement("img");
-  img.src = `img/${file}`;
-  img.alt = file.replace(".png", "");
-  img.classList.add("target");
+function handleNewGameClick(event) {
+  event.preventDefault();
+  startNewGame();
+}
 
-  img.addEventListener("click", function () {
-    img.style.display = "none";
-    score++;
-    scoreDisplay.textContent = score;
-  });
+if (startButton) {
+  startButton.addEventListener("click", handleNewGameClick);
+}
 
-  gameArena.appendChild(img);
-});
-
-sealifeFiles.forEach(function (file) {
-  const img = document.createElement("img");
-  img.src = `img/${file}`;
-  img.alt = file.replace(".png", "");
-  img.classList.add("sealife");
-
-  img.addEventListener("click", function () {
-    img.style.display = "none";
-    score--;
-    scoreDisplay.textContent = score;
-  });
-
-  gameArena.appendChild(img);
-});
-
-// peli logiikka
-// targets.forEach(function (target) {
-//   target.addEventListener("click", function () {
-//     target.style.display = "none";
-
-//     score++;
-//     scoreDisplay.textContent = score;
-//   });
-// });
-
-// sealifeTarget.forEach(function (sealife) {
-//   sealife.addEventListener("click", function () {
-//     sealife.style.display = "none";
-//     score--;
-//     scoreDisplay.textContent = score;
-//   });
-// });
+startNewGame();
