@@ -117,9 +117,31 @@ footer img {
   margin-inline: 0.25rem;
 }
 
-.target {
+/* .target {
   width: 150px;
   height: 150px;
   object-fit: cover;
+  cursor: pointer;
+}
+
+.sealife {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  cursor: pointer;
+} */
+
+.gamearea {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.gamearea img {
+  width: 120px;
+  height: auto;
   cursor: pointer;
 }

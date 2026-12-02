@@ -1,78 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noarchive">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noarchive" />
     <title>Peliprojekti</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
-
+  <body>
     <header>
-        <a href="index.html">
-            <img src="img/carbattery01.png" alt="Placeholder logo" width="192" style="margin-inline: 1rem;">
-        </a>
-
+      <a href="index.html">
+        <img
+          src="img/carbattery01.png"
+          alt="Placeholder logo"
+          width="192"
+          style="margin-inline: 1rem"
+        />
+      </a>
     </header>
 
     <div class="flexbox">
+      <main>
+        <div class="box" id="game-window">
+          <div class="score-box">
+            <p><b>NAME:</b><span id="name-target">PLACEHOLDER</span></p>
+            <p>
+              <b>HIGH SCORE:</b><span id="highscore-target">00:00:00s</span>
+            </p>
+            <p><b>CURRENT SCORE:</b><span id="score"></span></p>
+          </div>
+          <div class="gamearea" id="arena"></div>
+          <!-- <img class="target" src="img/trashbag1.png" alt="trash" />
+          <img class="target" src="img/trashbag2.png" alt="trash" />
+          <img class="sealife" src="img/turtle.png" alt="sealife" />
+          <img class="target" src="img/carbattery02.png" alt="trash" />
+          <img class="target" src="img/ewaste.png" alt="trash" />
+          <img class="sealife" src="img/fish.png" alt="sealife" />
+          <img class="target" src="img/barrel.png" alt="trash" />
+          <img class="target" src="img/tires.png" alt="trash" />
+          <img class="sealife" src="img/seahorse.png" alt="sealife" />
+          <img class="target" src="img/plasticbag.png" alt="trash" /> -->
+        </div>
+      </main>
 
-        <main>
-            <div class="box" id="game-window">
-                <div class="score-box">
-                    <p>
-                        <b>NAME:</b>
-                        <div id="name-target">PLACEHOLDER</div>
-                    </p>
-                    <p>
-                        <b>HIGH SCORE:</b>
-                        <div id="highscore-target">00:00:00s</div>
-                    </p>
-                    <p>
-                        <b>CURRENT SCORE:</b>
-                        <div id="currentscore-target">00:00:00s</div>
-                    </p>
-                </div>
-                <img src="img/trashbag1.png">
-                <img src="img/trashbag2.png">
-                <img src="img/turtle.png">
-                <img src="img/carbattery02.png">
-                <img src="img/ewaste.png">
-                <img src="img/fish.png">
-                <img src="img/barrel.png">
-                <img src="img/tires.png">
-                <img src="img/seahorse.png">
-                <img src="img/plasticbag.png">
-            </div>
-        </main>
-
-        <aside>
-            <div class="box asidebox">
-                <h2>Menu</h2>
-                <br>
-                <div class="asideboxbuttons">
-                    <a href="#">New Game</a>
-                    <a href="login.html">Change user</a>
-                    <a href="#">Settings</a>
-                </div>
-            </div>
-        </aside>
-
+      <aside>
+        <div class="box asidebox">
+          <h2>Menu</h2>
+          <br />
+          <div class="asideboxbuttons">
+            <a href="#" id="start-button">New Game</a>
+            <a href="login.html">Change user</a>
+            <a href="#">Settings</a>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <footer>
-        <div class="flexbox">
-            <a target="_blank" href="https://www.metropolia.fi/"><img src="img/metropolia-harmaa.gif" title="This game is hosted on Metropolia's servers." alt="Metropolia web button"></a>
-        </div>
-        <div class="flexbox">
-            <p>PLACEHOLDER - 2026</p>
-        </div>
+      <div class="flexbox">
+        <a target="_blank" href="https://www.metropolia.fi/"
+          ><img
+            src="img/metropolia-harmaa.gif"
+            title="This game is hosted on Metropolia's servers."
+            alt="Metropolia web button"
+        /></a>
+      </div>
+      <div class="flexbox">
+        <p>PLACEHOLDER - 2026</p>
+      </div>
     </footer>
-    
-    <script src="script.js"></script>
-
-</body>
+    <script src="testi.js" defer></script>
+  </body>
 </html>
