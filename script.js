@@ -41,7 +41,7 @@ let elapsedTime = 0;
 
 //Define trash
 
-const imageFiles = ['/static/trashbag1.png', '/static/carbattery02.png', '/static/ewaste.png']
+const imageFiles = ['trashbag1.png', 'carbattery02.png', 'ewaste.png']
 let loadedImages = [];
 
 
