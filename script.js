@@ -1,165 +1,194 @@
-//starting screen logic
-// DOM Elements
-const gameWindow = document.getElementById("game-window");
-const startScreen = document.getElementById("start-screen");
-const startButton = document.getElementById("start-button");
-const trashCountEl = document.getElementById("trash-count");
-const timerEl = document.getElementById("timer");
-const bestTimeEl = document.getElementById("best-time");
-const leaderboardList = document.getElementById("leaderboard-list");
+// luodaan DOM elementit
+const gameArena = document.querySelector("#arena");
+const scoreDisplay = document.getElementById("score");
+const startButtons = document.querySelectorAll(".start-game-trigger");
+const gameTimer = document.getElementById("timer");
 
-// Load saved scores on page load
-updateLeaderboardUI();
+// luodaan start game ja end game popup
+const startModal = document.getElementById("start-modal");
+const endModal = document.getElementById("end-modal");
 
-// Event Listeners
-startBtn.addEventListener("click", startGame);
+// luodaan roskat
+const targetFiles = [
+  "trashbag1.png",
+  "trashbag2.png",
+  "carbattery02.png",
+  "ewaste.png",
+  "barrel.png",
+  "tires.png",
+  "plasticbag.png",
+];
 
-function startGame() {
-  // 1. Reset State
-  trashRemaining = TOTAL_TRASH;
-  trashCountEl.textContent = trashRemaining;
-  startScreen.classList.add("hidden");
+// luodaan meren eläimet
+const sealifeFiles = ["fish.png", "seahorse.png", "turtle.png"];
 
-//Game logic
-//Generate trash in ocean in random places
+// tallennetaan paras aika
+const BEST_TIME_STORAGE_KEY = "BestTimeMs";
 
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext ("2d");
-
-const scoreEl = document.getElementById("score")
-const timerEl = document.getElementById("timer")
-
-
-let trashObjects = [];
+// luodaan ajastin
 let score = 0;
-const targetScore = 20;
-let timer = 30;
-let gameRunning = true;
+let remainingTargets = 0;
+let gameOver = false;
 
+let elapsedMs = 0;
 let startTime = null;
-let elapsedTime = 0;
+let timerId = null;
 
-//Define trash
+// ajastimen formatointi muotoon minuutit:sekunnit:millisekunnit
+function formatElapsedTime(ms) {
+  const safeMs = Math.max(0, ms);
+  const totalSeconds = Math.floor(safeMs / 1000);
+  const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  const milliseconds = String(Math.floor((safeMs % 1000) / 10)).padStart(
+    2,
+    "0",
+  );
+  return `${minutes}:${seconds}.${milliseconds}`;
+}
 
-const imageFiles = ['trashbag1.png', 'carbattery02.png', 'ewaste.png']
-let loadedImages = [];
+// start game ja end game popup funktiot
+function showStartModal() {
+  if (startModal) {
+    startModal.classList.remove("hidden");
+  }
+}
 
+function hideStartModal() {
+  if (startModal) {
+    startModal.classList.add("hidden");
+  }
+}
 
+function showEndModal() {
+  if (endModal) {
+    endModal.classList.remove("hidden");
+  }
+}
 
-//download images
+function hideEndModal() {
+  if (endModal) {
+    endModal.classList.add("hidden");
+  }
+}
 
-imageFiles.forEach(src => {
-    let img = new Image ();
-    img.src = src;
-    loadedImages.push(img);
+// funktio pisteiden päivittymiselle
+function updateScoreDisplay() {
+  if (scoreDisplay) {
+    scoreDisplay.textContent = score;
+  }
+}
+
+// funktio peliajan päivittymiselle
+function updateTimerDisplay(ms) {
+  if (gameTimer) {
+    gameTimer.textContent = formatElapsedTime(ms);
+  }
+}
+
+//functio parhaan peliajan tallentamiselle, tätä pitää jatkaa
+function saveElapsedTime(ms) {
+  const roundedMs = Math.round(ms);
+  const previousBest = localStorage.getItem(BEST_TIME_STORAGE_KEY);
+  if (!previousBest || roundedMs < Number(previousBest)) {
+    localStorage.setItem(BEST_TIME_STORAGE_KEY, String(roundedMs));
+  }
+}
+
+//funktiot ajastimelle
+function startGameTimer() {
+  if (timerId !== null || gameOver) return;
+  startTime = Date.now();
+  timerId = setInterval(() => {
+    elapsedMs = Date.now() - startTime;
+    if (gameTimer) {
+      gameTimer.textContent = formatElapsedTime(elapsedMs);
+    }
+  }, 100);
+}
+
+function stopGameTimer() {
+  clearInterval(timerId);
+  timerId = null;
+}
+
+function resetGameTimer() {
+  stopGameTimer();
+  startTime = null;
+  elapsedMs = 0;
+  if (gameTimer) {
+    gameTimer.textContent = formatElapsedTime(0);
+  }
+}
+
+function endGame() {
+  if (gameOver) return;
+  gameOver = true;
+  stopGameTimer();
+  elapsedMs = startTime ? Date.now() - startTime : 0;
+  updateTimerDisplay(elapsedMs);
+  saveElapsedTime(elapsedMs);
+  showEndModal();
+}
+
+function createGameImage(file, typeClass, onItemClick) {
+  const img = document.createElement("img");
+  img.src = `img/${file}`;
+  img.alt = file.replace(".png", "");
+  img.classList.add(typeClass);
+
+  img.addEventListener("click", function () {
+    if (gameOver || img.style.display == "none") return; // <-- here
+    if (!startTime) {
+      startGameTimer();
+    }
+    img.style.display = "none";
+    onItemClick();
+  });
+
+  return img;
+}
+
+function setupGameArena() {
+  hideEndModal();
+  gameOver = false;
+  score = 0;
+  remainingTargets = targetFiles.length;
+  updateScoreDisplay();
+  resetGameTimer();
+
+  gameArena.innerHTML = "";
+
+  targetFiles.forEach(function (file) {
+    const img = createGameImage(file, "target", function () {
+      remainingTargets--;
+      score++;
+      updateScoreDisplay();
+      if (remainingTargets === 0) {
+        endGame();
+      }
+    });
+    gameArena.appendChild(img);
+  });
+
+  sealifeFiles.forEach(function (file) {
+    const img = createGameImage(file, "sealife", function () {
+      score--;
+      updateScoreDisplay();
+    });
+    gameArena.appendChild(img);
+  });
+}
+
+function startNewGame(event) {
+  if (event) event.preventDefault();
+  setupGameArena();
+  hideStartModal();
+}
+
+startButtons.forEach((btn) => {
+  btn.addEventListener("click", startNewGame);
 });
 
-//Generates trash in the ocean
-
-function spawnTrash(){
-    if (!gameRunning) return;
-
-    let randomImage = loadedImages [Math.floor(Math.random() * loadedImages.length)];
-
-    let trash = {
-        x: Math.random () * (canvas.width -80) + 40,
-        y: Math.random () * (canvas.height -80) + 40,
-        image: randomImage,
-        width: 40,
-        height: 40,
-        radius: 25
-
-    }; 
-    trashObjects.push(trash)
-    
-}
-
-//listen to mouse
-canvas.addEventListener("click", (e) => {
-    if (!gameRunning) return; 
-    
-    //start timer
-    if (!startTime) {
-        startTime = Date.now();
-    }
-
-    const rect = canvas.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    for (let i = trashObjects.length - 1; i >= 0; i --) {
-        let t = trashObjects[i];
-        let distance = Math.sqrt((mouseX - t.x) ** 2 + (mouseY - t.y) ** 2);
-        if (distance < t.radius) {
-            trashObjects.splice(i, 1) //remove collected trash
-            score ++;
-            scoreEl.textContent = score + "/" + targetScore;
-        
-    // spawn new trash instead
-
-            spawnTrash();
-
-    //check score
-            if (score >= targetScore) ;
-            gameRunning = false ;
-            elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2); //count the final time in seconds
-
-        } 
-        break;
-     }
-    }
-
-    
-
-);
-
-//draw graphics
-
-function draw () {
-    ctx.clearRect (0,0, canvas.width, canvas.height);
-
-    //draw trash
-    trashObjects.forEach (t => {
-        if(t.image.complete){
-        ctx.drawImage(t.image , t.x - t.width / 2, t.y - t.height / 2, t.width , t.height  );
-        }
-    });
-
-    //update timer on screen
-    if (gameRunning && startTime) {
-        let currentTimer = ((Date.now() - startTime) / 1000) .toFixed(1);
-        timerEl.textContent = currentTimer + "s" ;
-
-    }
-
-
-}
-
-//game loop
-
-function loop () {
-    draw();
-    if (gameRunning) {
-        requestAnimationFrame(loop);
-
-    }
-}
-
-//Generate trash on the start
-
-for (let i = 0; i < 8; i ++){
-    spawnTrash();
-
-}
-
-scoreEl.textContent = "0 / " + targetScore;
-timerEl.textContent = "0.0 s";
-loop();
-
-
-
-
-
-
-
-}
+setupGameArena();
+showStartModal();
