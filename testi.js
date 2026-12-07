@@ -1,8 +1,12 @@
 // luodaan DOM elementit
 const gameArena = document.querySelector("#arena");
 const scoreDisplay = document.getElementById("score");
-const startButton = document.getElementById("start-button");
+const startButtons = document.querySelectorAll(".start-game-trigger");
 const gameTimer = document.getElementById("timer");
+
+// luodaan start game ja end game popup
+const startModal = document.getElementById("start-modal");
+const endModal = document.getElementById("end-modal");
 
 // luodaan roskat
 const targetFiles = [
@@ -18,25 +22,85 @@ const targetFiles = [
 // luodaan meren eläimet
 const sealifeFiles = ["fish.png", "seahorse.png", "turtle.png"];
 
+// tallennetaan paras aika
+const BEST_TIME_STORAGE_KEY = "BestTimeMs";
+
 // luodaan ajastin
 let score = 0;
 let remainingTargets = 0;
-let startTime = null;
-let timerInterval = null;
 let gameOver = false;
 
+let elapsedMs = 0;
+let startTime = null;
+let timerId = null;
+
+// ajastimen formatointi muotoon minuutit:sekunnit:millisekunnit
 function formatElapsedTime(ms) {
-  const totalSeconds = Math.floor(ms / 1000);
+  const safeMs = Math.max(0, ms);
+  const totalSeconds = Math.floor(safeMs / 1000);
   const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
   const seconds = String(totalSeconds % 60).padStart(2, "0");
-  return `${minutes}:${seconds}`;
+  const milliseconds = String(Math.floor((safeMs % 1000) / 10)).padStart(
+    2,
+    "0",
+  );
+  return `${minutes}:${seconds}.${milliseconds}`;
 }
 
+// start game ja end game popup funktiot
+function showStartModal() {
+  if (startModal) {
+    startModal.classList.remove("hidden");
+  }
+}
+
+function hideStartModal() {
+  if (startModal) {
+    startModal.classList.add("hidden");
+  }
+}
+
+function showEndModal() {
+  if (endModal) {
+    endModal.classList.remove("hidden");
+  }
+}
+
+function hideEndModal() {
+  if (endModal) {
+    endModal.classList.add("hidden");
+  }
+}
+
+// funktio pisteiden päivittymiselle
+function updateScoreDisplay() {
+  if (scoreDisplay) {
+    scoreDisplay.textContent = score;
+  }
+}
+
+// funktio peliajan päivittymiselle
+function updateTimerDisplay(ms) {
+  if (gameTimer) {
+    gameTimer.textContent = formatElapsedTime(ms);
+  }
+}
+
+//functio parhaan peliajan tallentamiselle, tätä pitää jatkaa
+function saveElapsedTime(ms) {
+  const roundedMs = Math.round(ms);
+  const previousBest = localStorage.getItem(BEST_TIME_STORAGE_KEY);
+  if (!previousBest || roundedMs < Number(previousBest)) {
+    localStorage.setItem(BEST_TIME_STORAGE_KEY, String(roundedMs));
+  }
+}
+
+//funktiot ajastimelle
 function startGameTimer() {
-  if (timerInterval !== null) return;
+  if (timerId !== null || gameOver) return;
   startTime = Date.now();
-  timerInterval = setInterval(() => {
-    const elapsedMs = Date.now() - startTime;
+  timerId = setInterval(() => {
+    elapsedMs = Date.now() - startTime;
     if (gameTimer) {
       gameTimer.textContent = formatElapsedTime(elapsedMs);
     }
@@ -44,24 +108,27 @@ function startGameTimer() {
 }
 
 function stopGameTimer() {
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
+  clearInterval(timerId);
+  timerId = null;
 }
 
 function resetGameTimer() {
   stopGameTimer();
   startTime = null;
+  elapsedMs = 0;
   if (gameTimer) {
-    gameTimer.textContent = "00:00";
+    gameTimer.textContent = formatElapsedTime(0);
   }
 }
 
-function updateScoreDisplay() {
-  if (scoreDisplay) {
-    scoreDisplay.textContent = score;
-  }
+function endGame() {
+  if (gameOver) return;
+  gameOver = true;
+  stopGameTimer();
+  elapsedMs = startTime ? Date.now() - startTime : 0;
+  updateTimerDisplay(elapsedMs);
+  saveElapsedTime(elapsedMs);
+  showEndModal();
 }
 
 function createGameImage(file, typeClass, onItemClick) {
@@ -71,7 +138,7 @@ function createGameImage(file, typeClass, onItemClick) {
   img.classList.add(typeClass);
 
   img.addEventListener("click", function () {
-    if (img.style.display == "none") return;
+    if (gameOver || img.style.display == "none") return; // <-- here
     if (!startTime) {
       startGameTimer();
     }
@@ -82,16 +149,13 @@ function createGameImage(file, typeClass, onItemClick) {
   return img;
 }
 
-function startNewGame() {
+function setupGameArena() {
+  hideEndModal();
+  gameOver = false;
   score = 0;
   remainingTargets = targetFiles.length;
   updateScoreDisplay();
   resetGameTimer();
-
-  if (!gameArena) {
-    console.error("Missing #arena element in HTML.");
-    return;
-  }
 
   gameArena.innerHTML = "";
 
@@ -101,7 +165,7 @@ function startNewGame() {
       score++;
       updateScoreDisplay();
       if (remainingTargets === 0) {
-        stopGameTimer();
+        endGame();
       }
     });
     gameArena.appendChild(img);
@@ -116,13 +180,15 @@ function startNewGame() {
   });
 }
 
-function handleNewGameClick(event) {
-  event.preventDefault();
-  startNewGame();
+function startNewGame(event) {
+  if (event) event.preventDefault();
+  setupGameArena();
+  hideStartModal();
 }
 
-if (startButton) {
-  startButton.addEventListener("click", handleNewGameClick);
-}
+startButtons.forEach((btn) => {
+  btn.addEventListener("click", startNewGame);
+});
 
-startNewGame();
+setupGameArena();
+showStartModal();

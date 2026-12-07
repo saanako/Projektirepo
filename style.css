@@ -95,9 +95,45 @@ main {
 }
 
 #game-window {
+  position: relative;
   background-image: url(img/sand.gif);
   width: 640px;
   height: 480px;
+}
+
+.modal {
+  position: absolute; /*stay in place*/
+  inset: 0;
+  z-index: 10; /*sit on top*/
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.hidden,
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  color: #111111;
+  margin: auto;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  width: 80%;
+  text-align: center;
+}
+
+.modal-content button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 .asidebox {
@@ -117,20 +153,6 @@ footer {
 footer img {
   margin-inline: 0.25rem;
 }
-
-/* .target {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  cursor: pointer;
-}
-
-.sealife {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  cursor: pointer;
-} */
 
 .gamearea {
   display: flex;
