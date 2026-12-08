@@ -82,16 +82,16 @@ main {
 }
 
 .aerobox {
-    background-image: url(img/gradient05.png);
-    background-size: contain;
-    background-position: left center;
-    background-repeat: repeat-x;
-    padding: 0.5rem;
-    padding-inline: 1rem;
-    border: 0.1rem solid white;
-    width: fit-content;
-    display: flex;
-    flex-direction: row;
+  background-image: url(img/gradient05.png);
+  background-size: contain;
+  background-position: left center;
+  background-repeat: repeat-x;
+  padding: 0.5rem;
+  padding-inline: 1rem;
+  border: 0.1rem solid white;
+  width: fit-content;
+  display: flex;
+  flex-direction: row;
 }
 
 #game-window {
@@ -120,12 +120,15 @@ main {
 }
 
 .modal-content {
-  background-color: #ffffff;
-  color: #111111;
+  background-image: url(img/gradient05.png);
+  background-size: contain;
+  background-position: left center;
+  background-repeat: repeat-x;
   margin: auto;
   padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  width: 80%;
+  padding-inline: 1rem;
+  border: 0.1rem solid white;
+  width: 50%;
   text-align: center;
 }
 
