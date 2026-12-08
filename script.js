@@ -192,3 +192,17 @@ startButtons.forEach((btn) => {
 
 setupGameArena();
 showStartModal();
+
+// fetch name from storage
+const playerName = localStorage.getItem("playerName");
+
+// if name found, display on website
+if (playerName) {
+  // Assuming index.html element
+  const usernameElement = document.getElementById("username");
+  
+  if (usernameElement) {
+    usernameElement.textContent = playerName;
+  }
+}
+
