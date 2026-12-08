@@ -120,7 +120,8 @@ main {
 }
 
 .modal-content {
-  background-image: url(img/gradient05.png);
+  /* background-image: url(img/gradient05.png); */
+  background-color: black;
   background-size: contain;
   background-position: left center;
   background-repeat: repeat-x;
@@ -128,15 +129,26 @@ main {
   padding: 2rem;
   padding-inline: 1rem;
   border: 0.1rem solid white;
-  width: 50%;
+  width: 30%;
   text-align: center;
 }
 
 .modal-content button {
-  margin-top: 1rem;
+/*   margin-top: 1rem;
   padding: 0.6rem 1.4rem;
-  font-size: 1rem;
+  font-size: 1rem; */
+  color: white;
   cursor: pointer;
+  background-image: url(img/gradient05.png);
+  background-size: contain;
+  background-position: left center;
+  background-repeat: repeat-x;
+  padding: 0.5rem;
+  padding-inline: 1rem;
+  border: 0.1rem solid white;
+  width: fit-content;
+  background-color: transparent;
+  text-decoration: none;
 }
 
 .asidebox {
@@ -170,4 +182,21 @@ footer img {
   width: 120px;
   height: auto;
   cursor: pointer;
+}
+
+.aerobutton {
+  background-image: url(img/gradient05.png);
+  background-size: contain;
+  background-position: left center;
+  background-repeat: repeat-x;
+  padding: 0.5rem;
+  padding-inline: 1rem;
+  border: 0.1rem solid white;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.aerobutton:hover:not(:has(img)) {
+  color: white;
+  background-color: transparent
 }
