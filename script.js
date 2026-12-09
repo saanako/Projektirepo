@@ -3,6 +3,7 @@ const gameArena = document.querySelector("#arena");
 const scoreDisplay = document.getElementById("score");
 const startButtons = document.querySelectorAll(".start-game-trigger");
 const gameTimer = document.getElementById("timer");
+const bestTimeDisplay = document.getElementById("best-time");
 
 // luodaan start game ja end game popup
 const startModal = document.getElementById("start-modal");
@@ -25,11 +26,11 @@ const sealifeFiles = ["fish.png", "seahorse.png", "turtle.png"];
 // tallennetaan paras aika
 const BEST_TIME_STORAGE_KEY = "BestTimeMs";
 
-// luodaan ajastin
 let score = 0;
 let remainingTargets = 0;
 let gameOver = false;
 
+// luodaan ajastin
 let elapsedMs = 0;
 let startTime = null;
 let timerId = null;
@@ -47,7 +48,7 @@ function formatElapsedTime(ms) {
   return `${minutes}:${seconds}.${milliseconds}`;
 }
 
-// start game ja end game popup funktiot
+// start game popup funktio
 function showStartModal() {
   if (startModal) {
     startModal.classList.remove("hidden");
@@ -60,6 +61,7 @@ function hideStartModal() {
   }
 }
 
+//end game popup funktio
 function showEndModal() {
   if (endModal) {
     endModal.classList.remove("hidden");
@@ -92,7 +94,17 @@ function saveElapsedTime(ms) {
   const previousBest = localStorage.getItem(BEST_TIME_STORAGE_KEY);
   if (!previousBest || roundedMs < Number(previousBest)) {
     localStorage.setItem(BEST_TIME_STORAGE_KEY, String(roundedMs));
+    updateBestTimeDisplay();
   }
+}
+
+//funktio parhaan peliajan näyttämiselle
+function updateBestTimeDisplay() {
+  if (!bestTimeDisplay) return;
+  const savedBestTime = localStorage.getItem(BEST_TIME_STORAGE_KEY);
+  bestTimeDisplay.textContent = savedBestTime
+    ? formatElapsedTime(Number(savedBestTime))
+    : "--:--.--";
 }
 
 //funktiot ajastimelle
@@ -107,11 +119,13 @@ function startGameTimer() {
   }, 100);
 }
 
+//ajastimen pysäytys
 function stopGameTimer() {
   clearInterval(timerId);
   timerId = null;
 }
 
+//ajastimen resetointi uuteen peliin
 function resetGameTimer() {
   stopGameTimer();
   startTime = null;
@@ -121,6 +135,7 @@ function resetGameTimer() {
   }
 }
 
+//mitä tapahtuu pelin loppuessa
 function endGame() {
   if (gameOver) return;
   gameOver = true;
@@ -131,6 +146,7 @@ function endGame() {
   showEndModal();
 }
 
+//pelin kuvien luonti, kuvien klikkauksen event listener
 function createGameImage(file, typeClass, onItemClick) {
   const img = document.createElement("img");
   img.src = `img/${file}`;
@@ -149,6 +165,7 @@ function createGameImage(file, typeClass, onItemClick) {
   return img;
 }
 
+//pelialueen luonti
 function setupGameArena() {
   hideEndModal();
   gameOver = false;
@@ -158,7 +175,7 @@ function setupGameArena() {
   resetGameTimer();
 
   gameArena.innerHTML = "";
-
+  //roskakuvat pelialueella
   targetFiles.forEach(function (file) {
     const img = createGameImage(file, "target", function () {
       remainingTargets--;
@@ -170,7 +187,7 @@ function setupGameArena() {
     });
     gameArena.appendChild(img);
   });
-
+  //eläinkuvat pelialueella
   sealifeFiles.forEach(function (file) {
     const img = createGameImage(file, "sealife", function () {
       score--;
@@ -180,18 +197,22 @@ function setupGameArena() {
   });
 }
 
+//pelin aloitus funktio
 function startNewGame(event) {
   if (event) event.preventDefault();
   setupGameArena();
   hideStartModal();
 }
 
+//start game painikkeet
 startButtons.forEach((btn) => {
   btn.addEventListener("click", startNewGame);
 });
 
+//kutsutaan funktiot
 setupGameArena();
 showStartModal();
+updateBestTimeDisplay();
 
 // fetch name from storage
 const playerName = localStorage.getItem("playerName");
@@ -200,9 +221,8 @@ const playerName = localStorage.getItem("playerName");
 if (playerName) {
   // Assuming index.html element
   const usernameElement = document.getElementById("username");
-  
+
   if (usernameElement) {
     usernameElement.textContent = playerName;
   }
 }
-
