@@ -17,7 +17,7 @@ def api_login():
     username = data.get("name") if data else None
     
     if username:
-        # Palautetaan onnistumis-JSON, jota form-handler.js odottaa
+        
         return jsonify({"success": True, "message": "Kirjautuminen onnistui"})
     
     return jsonify({"success": False, "message": "Käyttäjätunnus puuttuu"}), 400
