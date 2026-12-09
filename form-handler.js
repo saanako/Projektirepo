@@ -1,3 +1,7 @@
+
+//Kuuntelee, milloin sivulla lähetetään mikä tahansa lomake (submit). 
+// Kun nappia painetaan, tämä funktio käynnistyy automaattisesti
+
 document.addEventListener("submit", async function (evt) {
   evt.preventDefault();
 
@@ -11,6 +15,9 @@ document.addEventListener("submit", async function (evt) {
     }),
   };
 
+
+  //lähettää tiedot flask-serveriin ja jää odottamaan palvelimen vastausta
+  
   try {
     const response = await fetch("/api/login", options);
 
@@ -25,6 +32,7 @@ document.addEventListener("submit", async function (evt) {
 
       window.location.href = "index.html";
     }
+    // jos kirjautumisessa ilmenee virhe, ohjelma palauttaa virheviestin.
   } catch (e) {
     console.log("error", e);
     alert("Kirjautuminen epäonnistui!");
