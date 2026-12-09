@@ -6,7 +6,7 @@ Tiimin jäsenet: Saana, Salla, Samu, Pessi, Aurora
 # Peli-idea
 
 Pelin ideana on kerätä kaikki roskat pois rannalta mahdollisimman nopeasti.
-Nopein aika tallennetaan.
+Pelaajan nimi tallennetaan.
 Mereneläimiä keräämällä saa miinuspisteitä.
 
 # Käytetyt teknologiat
